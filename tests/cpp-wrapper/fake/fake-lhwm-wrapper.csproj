@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Stand-in for lhwm-wrapper.dll: same identity (lhwm-wrapper, 1.0.0.0) and same LHWMWrapper
+       signatures, no LibreHardwareMonitor. Lets lhwm-cpp-wrapper.lib run without touching hardware. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>lhwm-wrapper</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

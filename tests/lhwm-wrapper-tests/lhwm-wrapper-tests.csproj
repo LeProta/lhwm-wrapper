@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests of LHWM.cs against fake IHardware / ISensor / IControl: no Computer.Open(), no hardware access.
+       dotnet build tests\lhwm-wrapper-tests -c Release, then run bin\Release\net472\win-x64\lhwm-wrapper-tests.exe
+       (exit code = number of failed tests). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>lhwm-wrapper-tests</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\lhwm-wrapper\lhwm-wrapper.csproj" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

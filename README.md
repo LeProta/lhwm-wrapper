@@ -109,6 +109,27 @@ msbuild lhwm-cpp-wrapper\lhwm-cpp-wrapper.sln /p:Configuration=Release /p:Platfo
 
 The library is built with `/MD`, so the plugins that use it must be Release builds with the same runtime, otherwise the link fails with `LNK2038`.
 
+### 3. Tests
+
+Neither test reads or drives hardware: they run against fakes, never `Computer.Open()`.
+
+```bat
+dotnet build tests\lhwm-wrapper-tests -c Release
+tests\lhwm-wrapper-tests\bin\Release\net472\win-x64\lhwm-wrapper-tests.exe
+```
+
+`LHWM.cs` with fake LibreHardwareMonitor hardware, sensors and controls (internal constructor that takes the hardware list).
+
+From an x64 Native Tools Command Prompt:
+
+```bat
+cmake -S tests\cpp-wrapper -B build-tests -G Ninja
+cmake --build build-tests
+ctest --test-dir build-tests --output-on-failure
+```
+
+`lhwm-cpp-wrapper.lib` linked into plugin-like DLLs loaded by a native host, with a fake `lhwm-wrapper.dll` (same identity and signatures). It shows that a .NET exception crosses the wrapper: plugins must call it inside `try { } catch (...) { }` compiled with `/EHa`, as the NZXT plugins do, or OpenRGB dies with `0xE0434352`.
+
 ## Credits
 
 - [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0), which does all the actual work

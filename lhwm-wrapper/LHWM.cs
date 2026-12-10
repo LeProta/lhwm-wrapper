@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using LibreHardwareMonitor.Hardware;
+
+[assembly: InternalsVisibleTo("lhwm-wrapper-tests")]
 
 namespace LHWMWrapperNameSpace
 {
@@ -31,6 +34,12 @@ namespace LHWMWrapperNameSpace
         private LHWMWrapper()
         {
             init();
+        }
+
+        // Test seam: builds the maps from the given hardware, without Computer.Open().
+        internal LHWMWrapper(IEnumerable<IHardware> hardware)
+        {
+            addHardware(hardware);
         }
 
         public Dictionary<string, List<Tuple<string, string, string>>> GetHardwareSensorMap()
@@ -102,7 +111,12 @@ namespace LHWMWrapperNameSpace
             computer.Accept(new UpdateVisitor());
             computer_instance = computer;
 
-            foreach (IHardware hardware in computer.Hardware)
+            addHardware(computer.Hardware);
+        }
+
+        private void addHardware(IEnumerable<IHardware> hardware_list)
+        {
+            foreach (IHardware hardware in hardware_list)
             {
                 string hw_key = hardware.Name + " : " + hardware.Identifier;
                 hardware_sensor_map[hw_key] = new List<Tuple<string, string, string>>();
