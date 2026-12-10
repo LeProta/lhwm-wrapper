@@ -13,10 +13,11 @@ Fork of [OpenRGBDevelopers/lhwm-wrapper](https://gitlab.com/OpenRGBDevelopers/lh
 
 | lhwm-wrapper | Used by |
 |--------------|---------|
+| 1.2.1 | LCD 1.1.1 and Pump 1.1.1 (OpenRGB 1.1), also works with the 1.1.0 and 1.0.x plugins |
 | 1.2.0 | LCD 1.1.0 and Pump 1.1.0 (OpenRGB 1.1), also works with the 1.0.x plugins |
 | 1.1.0 | LCD 1.0.6 and Pump 1.0.8 (OpenRGB 1.0rc3) |
 
-1.2.0 is recommended with both plugins: it is thread-safe and refreshes the hardware about 4 times per second instead of 25.
+1.2.1 is recommended with both plugins (same behaviour as 1.2.0, about 540 KB smaller). Since 1.2.0 it is thread-safe and refreshes the hardware about 4 times per second instead of 25.
 
 ## What's in it
 
